@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Politique de confidentialité — BrainXP</title>
+<meta name="description" content="Politique de confidentialité de BrainXP — aucune collecte de données, tout reste sur l'appareil.">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #555555;
+  --link: #0066cc;
+  --link-hover: #003d7a;
+  --border: #e0e0e0;
+  --table-stripe: #f6f6f6;
+  --code-bg: #f0f0f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --fg: #e8e8e8;
+    --muted: #a0a0a0;
+    --link: #66b3ff;
+    --link-hover: #99ccff;
+    --border: #333333;
+    --table-stripe: #252525;
+    --code-bg: #2a2a2a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.65; background: var(--bg); color: var(--fg); }
+.container { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem 1.25rem; }
+header { border-bottom: 2px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+.nav-langs { font-size: 0.9rem; margin-bottom: 1.5rem; }
+.nav-langs a { color: var(--link); text-decoration: none; margin-right: 0.5rem; }
+.nav-langs a:hover { text-decoration: underline; }
+.nav-langs .current { color: var(--muted); font-weight: 600; }
+h1 { font-size: 2.1rem; margin: 0 0 0.5rem 0; font-weight: 700; }
+.subtitle { margin: 0; color: var(--muted); font-size: 1rem; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem 0; font-weight: 600; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem 0; font-weight: 600; }
+p { margin: 0.8rem 0; }
+ul, ol { padding-left: 1.5rem; }
+li { margin: 0.3rem 0; }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+code { background: var(--code-bg); padding: 0.1em 0.4em; border-radius: 3px; font-size: 0.92em; font-family: "SF Mono", Menlo, Consolas, monospace; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; background: var(--table-stripe); }
+tr:nth-child(even) td { background: var(--table-stripe); }
+strong { font-weight: 600; }
+.notice { background: var(--table-stripe); border-left: 3px solid var(--link); padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.95rem; }
+footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<nav class="nav-langs">
+  <a href="./de.html" hreflang="de">Deutsch</a> ·
+  <span class="current">Français</span> ·
+  <a href="./it.html" hreflang="it">Italiano</a>
+</nav>
+
+<header>
+<h1>Politique de confidentialité — BrainXP</h1>
+<p class="subtitle">Version : 14 mai 2026</p>
+</header>
+
+<p>La présente politique s'applique à l'application iOS <strong>BrainXP</strong>, distribuée via l'Apple App Store.</p>
+
+<div class="notice">En cas de divergence d'interprétation entre les versions linguistiques, la version allemande fait foi.</div>
+
+<h2>1. Responsable du traitement</h2>
+<p><strong>Michel Beuchat</strong><br>
+Suisse<br>
+E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
+<p>La présente politique décrit quelles données personnelles sont traitées dans le cadre de l'exploitation de l'application iOS BrainXP, ainsi que tes droits en tant que personne concernée selon la loi suisse sur la protection des données (LPD révisée, art. 19 ss).</p>
+
+<h2>2. En bref</h2>
+<p>BrainXP est une application d'apprentissage pour enfants. Nous voulons que tu puisses l'utiliser en toute tranquillité et que tes enfants puissent apprendre l'esprit en paix.</p>
+<ul>
+<li><strong>Toutes les données restent sur ton iPhone/iPad.</strong> Pas de synchronisation cloud, pas de serveur, pas de synchronisation avec des tiers.</li>
+<li><strong>Pas de publicité, pas de tracking, pas d'analytics.</strong> Nous ne savons pas si, quand ni combien de temps tu utilises BrainXP.</li>
+<li><strong>Pas de comptes chez nous.</strong> Les profils (nom + mot de passe optionnel) sont stockés exclusivement localement sur l'appareil.</li>
+<li><strong>Microphone/parole</strong> ne sont utilisés que si tu actives la saisie vocale. La parole est traitée en priorité <strong>sur l'appareil</strong> par le framework Speech d'Apple — voir section 5.</li>
+</ul>
+<p>Si tu n'utilises rien d'autre que l'application elle-même : nous ne recevons <strong>aucune</strong> donnée de ta part.</p>
+
+<h2>3. Quelles données BrainXP stocke localement</h2>
+<p>Les données suivantes sont stockées exclusivement sur ton appareil (dans la sandbox de l'application, dans UserDefaults ou dans des fichiers JSONL locaux). Elles ne quittent pas l'appareil.</p>
+<table>
+<thead><tr><th>Catégorie</th><th>Pourquoi</th><th>Facultatif ?</th></tr></thead>
+<tbody>
+<tr><td>Nom du profil (Username)</td><td>Distinguer plusieurs enfants sur un même appareil</td><td>facultatif</td></tr>
+<tr><td>Mot de passe du profil (hash)</td><td>Protéger le changement de profil (mode parent)</td><td>facultatif, chiffré avec PBKDF2-HMAC-SHA256 + salt</td></tr>
+<tr><td>Adresse e-mail</td><td>Réservée à une future fonction de réinitialisation de mot de passe ; <strong>n'est actuellement envoyée ou vérifiée nulle part</strong></td><td>facultatif</td></tr>
+<tr><td>Niveau scolaire (classe)</td><td>Adapter la difficulté des exercices</td><td>nécessaire à l'utilisation</td></tr>
+<tr><td>Statistiques d'apprentissage</td><td>Historique, classement, séries, succès, pièces</td><td>nécessaire</td></tr>
+<tr><td>Paramètres de l'application</td><td>Volume, couleurs, consentement vocal, etc.</td><td>nécessaire</td></tr>
+<tr><td>Collection d'autocollants &amp; inventaire</td><td>Système de récompenses</td><td>nécessaire</td></tr>
+<tr><td>Consentement à la reconnaissance vocale</td><td>Opt-in conforme LPD pour l'utilisation du microphone</td><td>facultatif</td></tr>
+</tbody>
+</table>
+<p><strong>Ce que BrainXP <em>ne</em> stocke <em>pas</em> :</strong></p>
+<ul>
+<li>Pas de géolocalisation</li>
+<li>Pas de données du carnet d'adresses</li>
+<li>Pas de photos / prises de vue</li>
+<li>Pas d'identifiant unique d'appareil (IDFA / IDFV non lus)</li>
+<li>Pas de numéro de téléphone</li>
+<li>Pas de données de paiement (tous les contenus in-app sont inclus)</li>
+</ul>
+
+<h2>4. Quelles données BrainXP <em>ne</em> collecte <em>pas</em> et n'envoie <em>pas</em></h2>
+<p>Nous n'envoyons <strong>aucune</strong> donnée à des serveurs, services d'analytics, réseaux publicitaires ou fournisseurs de cloud. Concrètement :</p>
+<ul>
+<li>Aucune connexion à Google, Meta, Microsoft, Amazon, Cloudflare ou à des fournisseurs d'analytics/tracking similaires.</li>
+<li>Aucun SDK Firebase, Google Analytics, Crashlytics, Mixpanel, Adjust, AppsFlyer ou comparable.</li>
+<li>Pas de serveurs backend propres. L'application ne contient aucun appel serveur vers des serveurs BrainXP, parce qu'<strong>il n'y a pas de serveurs BrainXP</strong>.</li>
+<li>Pas de synchronisation iCloud entre appareils (tes données vivent par appareil).</li>
+</ul>
+<p>Ce comportement est formellement déclaré dans le Privacy Manifest d'Apple (<code>PrivacyInfo.xcprivacy</code>) de l'application :</p>
+<ul>
+<li><code>NSPrivacyTracking = false</code></li>
+<li><code>NSPrivacyTrackingDomains = []</code> (vide)</li>
+<li><code>NSPrivacyCollectedDataTypes = []</code> (vide)</li>
+</ul>
+<p>Les accès aux API déclarés restants sont exclusivement des <strong>API système locales</strong> (UserDefaults, horodatages de fichiers, espace disque, temps de démarrage du système) — aucune n'envoie de données sur le réseau.</p>
+
+<h2>5. Microphone &amp; reconnaissance vocale (facultatif)</h2>
+<p>BrainXP offre une fonction de saisie vocale pour que les enfants puissent dire leurs réponses au lieu de taper. Cette fonction est <strong>facultative</strong> et n'est pas active par défaut.</p>
+<p><strong>Activation :</strong> Lors de la première tentative d'utilisation de la saisie vocale, BrainXP demande un <strong>consentement vocal</strong> explicite (opt-in conforme à l'art. 6 LPD). Ce n'est qu'après confirmation que la boîte de dialogue d'autorisation système d'Apple pour le microphone et la reconnaissance vocale s'affiche.</p>
+<p><strong>Traitement des données audio :</strong></p>
+<ul>
+<li>BrainXP utilise <code>SFSpeechRecognizer</code> (framework Speech d'Apple) avec l'option <code>requiresOnDeviceRecognition = true</code> lorsque l'appareil le permet (iPhone X / iPad Pro 2018 et plus récents).</li>
+<li>Dans ce cas, les données audio <strong>ne quittent pas</strong> l'appareil.</li>
+<li>Sur des appareils plus anciens, Apple peut, dans de rares cas, envoyer les données audio à Apple pour une reconnaissance cloud — cela se passe exclusivement entre l'appareil et Apple, BrainXP ne reçoit pas les données audio. Qui souhaite l'exclure peut désactiver la reconnaissance vocale dans les Réglages iOS sous <em>Général → Clavier → Dictée</em> ou ne pas donner son consentement vocal dans BrainXP.</li>
+<li>BrainXP ne stocke aucun enregistrement audio. Seul le texte reconnu est traité de manière transitoire (transmis à la logique de calcul) et n'est pas persisté.</li>
+</ul>
+<p><strong>Révocation :</strong> Tu peux révoquer le consentement vocal à tout moment dans les réglages de BrainXP. L'autorisation du microphone peut en outre être désactivée à l'échelle du système dans les Réglages iOS → BrainXP → Microphone.</p>
+
+<h2>6. Reconnaissance d'écriture manuscrite (facultatif)</h2>
+<p>BrainXP utilise le framework Vision d'Apple pour la saisie manuscrite.</p>
+<ul>
+<li>Le traitement se déroule <strong>entièrement sur l'appareil</strong>. Apple fournit cette fonction localement depuis iOS 13.</li>
+<li>L'application ne stocke aucune image manuscrite. Les résultats de reconnaissance sont transitoires.</li>
+</ul>
+
+<h2>7. Mode parent (Parental Gate)</h2>
+<p>BrainXP utilise un modèle classique de « Parental Gate » : certaines actions (changement de profil, fonctions de réinitialisation, exportation de données) sont protégées par un petit exercice de mathématiques ou par un code PIN défini par un parent. Le code PIN est haché localement avec PBKDF2-HMAC-SHA256 + salt aléatoire (100 000 itérations). Les codes PIN en clair ne sont jamais stockés.</p>
+
+<h2>8. Multijoueur &amp; classement</h2>
+<p>Le <strong>mode duel</strong> est un jeu sur le même appareil : deux joueur·euse·s partagent un iPad/iPhone et jouent à tour de rôle. Il n'y a <strong>aucune</strong> communication réseau entre appareils.</p>
+<p>Le <strong>classement</strong> (« Leaderboard ») affiche exclusivement les profils existant sur le même appareil. Il s'agit d'une vue locale des statistiques locales — pas d'une comparaison globale.</p>
+
+<h2>9. App Store &amp; traitement des données par Apple</h2>
+<p>BrainXP est distribuée via l'Apple App Store. Lors de l'achat, du téléchargement et des mises à jour, des données sont échangées entre toi et Apple (Apple ID, activité App Store, données techniques de l'appareil). Ce traitement a lieu <strong>exclusivement entre toi et Apple</strong>. Nous ne recevons d'Apple que des statistiques App Store agrégées et anonymisées (p. ex. « X téléchargements en Suisse ») qui ne permettent pas de conclure à des utilisateur·trice·s individuel·le·s.</p>
+<p>Politique de confidentialité d'Apple : <a href="https://www.apple.com/legal/privacy/fr-ww/" target="_blank" rel="noopener">apple.com/legal/privacy/fr-ww/</a></p>
+
+<h2>10. Bases légales (LPD / RGPD)</h2>
+<p>Dans la mesure où des données personnelles sont effectivement traitées (cf. section 3 — tout reste local), nous nous appuyons sur :</p>
+<ul>
+<li><strong>L'intérêt légitime</strong> à l'utilisation conforme à sa destination de l'application (LPD art. 31 al. 1 ; RGPD art. 6 par. 1 let. f).</li>
+<li><strong>Le consentement</strong> pour la saisie vocale et le microphone (LPD art. 6 al. 6 ; RGPD art. 6 par. 1 let. a).</li>
+<li><strong>L'exécution du contrat</strong> pour la fonctionnalité de l'application elle-même (LPD art. 31 al. 2 let. a ; RGPD art. 6 par. 1 let. b).</li>
+</ul>
+<p>Comme aucune donnée n'est transmise à nous-mêmes ou à des tiers, une grande partie des obligations typiques LPD/RGPD relatives au transfert de données, au traitement par sous-traitants et aux pays tiers ne s'applique pas.</p>
+
+<h2>11. Transfert de données à l'étranger</h2>
+<p><strong>Aucun</strong> transfert de données à l'étranger n'a lieu. (La distribution par l'App Store d'Apple n'est pas couverte ici — voir section 9.)</p>
+
+<h2>12. Durée de conservation</h2>
+<p>Toutes les données restent sur ton appareil tant que tu as l'application installée. Lors de la désinstallation, toutes les données sont automatiquement et entièrement supprimées par iOS.</p>
+<p>Dans l'application même, tu peux à tout moment :</p>
+<ul>
+<li>Supprimer des profils individuels (Réglages → Supprimer le profil)</li>
+<li>Réinitialiser toutes les statistiques (Réglages → Gérer les données → Réinitialiser toutes les statistiques)</li>
+<li>Réinitialiser les données par mode de jeu (Réglages → Gérer les données → Réinitialiser le mode)</li>
+<li>Exporter les données (JSON, Réglages → Exporter les données) — conformément au droit à la portabilité</li>
+</ul>
+
+<h2>13. Enfants et jeunes</h2>
+<p>BrainXP est explicitement conçue pour des enfants à partir de l'âge préscolaire. Nous <strong>ne traitons délibérément aucune donnée personnelle</strong> d'enfants qui quitterait l'appareil. L'application suit ainsi le principe de minimisation des données (LPD art. 6 al. 2 ; RGPD art. 5 par. 1 let. c) ainsi que les Apple Kids Category Guidelines.</p>
+<p>Les parents décident de manière autonome de l'activation de la saisie vocale.</p>
+
+<h2>14. Tes droits</h2>
+<p>Selon la LPD (art. 25 ss) et le RGPD (art. 15 ss), tu as droit à :</p>
+<ul>
+<li><strong>L'information</strong> sur tes données personnelles traitées — pour BrainXP, tu les vois directement dans l'application (Réglages → Gérer les données).</li>
+<li><strong>La rectification</strong> de données inexactes — modifiables directement dans l'application.</li>
+<li><strong>L'effacement</strong> — supprimer le profil ou désinstaller l'application.</li>
+<li><strong>La portabilité des données</strong> — Réglages → Exporter les données.</li>
+<li><strong>La révocation</strong> des consentements donnés (p. ex. saisie vocale).</li>
+<li><strong>La réclamation</strong> auprès de l'autorité de surveillance compétente :
+  <ul>
+    <li>Suisse : Préposé fédéral à la protection des données et à la transparence (PFPDT), <a href="https://www.edoeb.admin.ch/fr" target="_blank" rel="noopener">edoeb.admin.ch/fr</a></li>
+    <li>UE/EEE : autorité nationale de protection des données compétente.</li>
+  </ul>
+</li>
+</ul>
+<p>Comme BrainXP ne traite aucune donnée en dehors de l'appareil, la plupart de ces droits peuvent être exercés directement dans l'application — tu n'as <strong>pas besoin</strong> de nous adresser de demande pour cela.</p>
+
+<h2>15. Sécurité des données</h2>
+<p>Toutes les données stockées localement bénéficient du modèle de sécurité iOS (sandbox d'application, Data Protection lorsque le code de l'appareil est activé, chiffrement matériel). Les mots de passe de profil sont hachés avec PBKDF2-HMAC-SHA256, 100 000 itérations et un salt aléatoire de 16 octets ; les mots de passe en clair ne sont à aucun moment stockés.</p>
+
+<h2>16. Modifications de la présente déclaration</h2>
+<p>En cas de modifications substantielles (p. ex. lorsqu'une nouvelle fonction traite pour la première fois des données en dehors de l'appareil), nous t'informons avant l'activation de la fonction. Les modifications rédactionnelles mineures sont mises à jour sans commentaire. La version actuelle est consultable via les réglages de l'application.</p>
+
+<h2>17. Contact</h2>
+<p>Pour toute question relative à ce document ou à tes droits :</p>
+<p><strong>E-mail :</strong> <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
+<p>Nous répondons en règle générale dans les 14 jours.</p>
+
+<footer>
+<p>BrainXP iOS App · <a href="./index.html">Retour à la sélection de la langue</a></p>
+</footer>
+
+</div>
+</body>
+</html>

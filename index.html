@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainXP — Datenschutzerklärung</title>
+<meta name="description" content="BrainXP Datenschutzerklärung — keine Datensammlung, alles lokal auf dem Gerät.">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --link: #0066cc;
+  --link-hover: #003d7a;
+  --border: #e0e0e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --fg: #e8e8e8;
+    --link: #66b3ff;
+    --link-hover: #99ccff;
+    --border: #333333;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.container {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+h1 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+.subtitle {
+  margin: 0 0 2.5rem 0;
+  opacity: 0.7;
+  font-size: 1.05rem;
+}
+.languages {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+@media (min-width: 480px) {
+  .languages { grid-template-columns: repeat(3, 1fr); }
+}
+.lang-card {
+  display: block;
+  padding: 1.25rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--fg);
+  transition: border-color 0.15s, background 0.15s;
+}
+.lang-card:hover {
+  border-color: var(--link);
+}
+.lang-flag {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.lang-name {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.lang-native {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+footer {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+footer a {
+  color: var(--link);
+}
+footer a:hover { color: var(--link-hover); }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>BrainXP</h1>
+  <p class="subtitle">Datenschutzerklärung · Politique de confidentialité · Informativa sulla privacy</p>
+
+  <div class="languages">
+    <a href="./de.html" class="lang-card" hreflang="de">
+      <span class="lang-flag">🇨🇭</span>
+      <div class="lang-name">Deutsch</div>
+      <div class="lang-native">Datenschutzerklärung</div>
+    </a>
+    <a href="./fr.html" class="lang-card" hreflang="fr">
+      <span class="lang-flag">🇨🇭</span>
+      <div class="lang-name">Français</div>
+      <div class="lang-native">Politique de confidentialité</div>
+    </a>
+    <a href="./it.html" class="lang-card" hreflang="it">
+      <span class="lang-flag">🇨🇭</span>
+      <div class="lang-name">Italiano</div>
+      <div class="lang-native">Informativa sulla privacy</div>
+    </a>
+  </div>
+
+  <footer>
+    BrainXP iOS-App · Stand 14. Mai 2026<br>
+    Kontakt: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
