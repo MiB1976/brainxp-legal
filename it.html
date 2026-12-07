@@ -66,7 +66,7 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 
 <header>
 <h1>Informativa sulla privacy — BrainXP</h1>
-<p class="subtitle">Versione: 14 maggio 2026</p>
+<p class="subtitle">Versione: 7 dicembre 2026</p>
 </header>
 
 <p>La presente informativa si applica all'app iOS <strong>BrainXP</strong>, distribuita tramite l'Apple App Store.</p>
@@ -84,8 +84,8 @@ E-mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <ul>
 <li><strong>Tutti i dati restano sul tuo iPhone/iPad.</strong> Nessuna sincronizzazione cloud, nessun server, nessuna sincronizzazione con terzi.</li>
 <li><strong>Nessuna pubblicità, nessun tracking, nessuna analytics.</strong> Non sappiamo se, quando o per quanto tempo usi BrainXP.</li>
-<li><strong>Nessun account presso di noi.</strong> I profili (nome + password opzionale) sono memorizzati esclusivamente in locale sul dispositivo.</li>
-<li><strong>Microfono/voce</strong> vengono usati solo se attivi tu stesso·a l'inserimento vocale. Il parlato viene elaborato prioritariamente <strong>sul dispositivo</strong> tramite il framework Speech di Apple — vedi sezione 5.</li>
+<li><strong>Nessun account presso di noi.</strong> I profili (nome e immagine del profilo, senza password né e-mail) sono memorizzati esclusivamente in locale sul dispositivo.</li>
+<li><strong>Microfono/voce</strong> vengono usati solo se attivi tu stesso·a l'inserimento vocale. Il parlato viene elaborato esclusivamente <strong>sul dispositivo</strong> tramite il framework Speech di Apple — vedi sezione 5.</li>
 </ul>
 <p>Se non usi nulla oltre all'app stessa: non riceviamo <strong>alcun</strong> dato da te.</p>
 
@@ -94,9 +94,8 @@ E-mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <table>
 <thead><tr><th>Categoria</th><th>A cosa serve</th><th>Facoltativo?</th></tr></thead>
 <tbody>
-<tr><td>Nome del profilo (Username)</td><td>Distinguere più bambini sullo stesso dispositivo</td><td>facoltativo</td></tr>
-<tr><td>Password del profilo (hash)</td><td>Proteggere il cambio di profilo (modalità genitore)</td><td>facoltativo, cifrata con PBKDF2-HMAC-SHA256 + salt</td></tr>
-<tr><td>Indirizzo e-mail</td><td>Riservato per una futura funzione di reset della password; <strong>attualmente non viene inviato né verificato in alcun luogo</strong></td><td>facoltativo</td></tr>
+<tr><td>Nome del profilo</td><td>Distinguere più bambini sullo stesso dispositivo</td><td>necessario (nome o nome di fantasia)</td></tr>
+<tr><td>Immagine del profilo (simbolo animale)</td><td>Riconoscere il proprio profilo senza leggere</td><td>necessario</td></tr>
 <tr><td>Livello scolastico (classe)</td><td>Adattare la difficoltà degli esercizi</td><td>necessario per l'uso</td></tr>
 <tr><td>Statistiche di apprendimento</td><td>Cronologia, classifica, serie, riconoscimenti, monete</td><td>necessario</td></tr>
 <tr><td>Impostazioni dell'app</td><td>Volume, colori, consenso vocale ecc.</td><td>necessario</td></tr>
@@ -135,9 +134,9 @@ E-mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <p><strong>Attivazione:</strong> Al primo tentativo di utilizzo dell'inserimento vocale, BrainXP richiede un esplicito <strong>consenso vocale</strong> (opt-in conforme all'art. 6 LPD). Solo dopo la conferma viene visualizzata la finestra di dialogo di autorizzazione di sistema di Apple per microfono e riconoscimento vocale.</p>
 <p><strong>Trattamento dei dati audio:</strong></p>
 <ul>
-<li>BrainXP utilizza <code>SFSpeechRecognizer</code> (framework Speech di Apple) con l'opzione <code>requiresOnDeviceRecognition = true</code> quando il dispositivo lo supporta (iPhone X / iPad Pro 2018 e più recenti).</li>
-<li>In questo caso, i dati audio <strong>non lasciano</strong> il dispositivo.</li>
-<li>Su dispositivi più vecchi, Apple può in rari casi inviare i dati audio ad Apple per il riconoscimento cloud — ciò avviene esclusivamente tra il dispositivo e Apple, BrainXP non riceve i dati audio. Chi desidera escluderlo può disattivare il riconoscimento vocale nelle Impostazioni iOS sotto <em>Generali → Tastiera → Dettatura</em> oppure non concedere il consenso vocale in BrainXP.</li>
+<li>BrainXP utilizza <code>SFSpeechRecognizer</code> (framework Speech di Apple) con l'opzione <code>requiresOnDeviceRecognition = true</code>. Il riconoscimento avviene esclusivamente sul dispositivo.</li>
+<li>I dati audio <strong>non lasciano</strong> il dispositivo.</li>
+<li>Se un dispositivo non supporta il riconoscimento sul dispositivo, l'inserimento vocale resta disattivato. Non esiste alcun ripiego nel cloud.</li>
 <li>BrainXP non memorizza alcuna registrazione audio. Solo il testo riconosciuto viene elaborato in modo transitorio (passato alla logica matematica) e non viene mantenuto.</li>
 </ul>
 <p><strong>Revoca:</strong> Puoi revocare il consenso vocale in qualsiasi momento dalle impostazioni di BrainXP. L'autorizzazione del microfono può inoltre essere disattivata a livello di sistema nelle Impostazioni iOS → BrainXP → Microfono.</p>
@@ -150,7 +149,7 @@ E-mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 </ul>
 
 <h2>7. Modalità genitore (Parental Gate)</h2>
-<p>BrainXP utilizza un classico schema « Parental Gate »: alcune azioni (cambio profilo, funzioni di reset, esportazione dati) sono protette da un piccolo esercizio matematico oppure da un PIN impostato dal genitore. Il PIN viene memorizzato localmente con hash PBKDF2-HMAC-SHA256 + salt casuale (100 000 iterazioni). I PIN in chiaro non vengono mai memorizzati.</p>
+<p>Alcune aree (impostazioni, aggiunta o eliminazione di un profilo, esportazione dati) sono protette dall'autenticazione del dispositivo iOS (Face ID, Touch ID o codice del dispositivo). Questa verifica è eseguita da iOS. BrainXP non riceve né il codice né dati biometrici e non memorizza nulla a tale scopo.</p>
 
 <h2>8. Multigiocatore &amp; classifica</h2>
 <p>La <strong>modalità duello</strong> è un gioco sullo stesso dispositivo: due giocatori condividono un iPad/iPhone e giocano a turno. <strong>Non</strong> vi è alcuna comunicazione di rete tra dispositivi.</p>
@@ -174,6 +173,7 @@ E-mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 
 <h2>12. Durata di conservazione</h2>
 <p>Tutti i dati restano sul tuo dispositivo finché hai l'app installata. Alla disinstallazione, tutti i dati vengono automaticamente e completamente cancellati da iOS.</p>
+<p>Se sul dispositivo è attivo un backup iCloud o su computer, iOS salva i dati dell'app insieme al dispositivo. Gestisci questo backup nelle Impostazioni iOS; BrainXP non vi ha accesso.</p>
 <p>Nell'app stessa puoi in qualsiasi momento:</p>
 <ul>
 <li>Eliminare singoli profili (Impostazioni → Elimina profilo)</li>
@@ -204,7 +204,7 @@ E-mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <p>Poiché BrainXP non tratta alcun dato al di fuori del dispositivo, la maggior parte di questi diritti può essere esercitata direttamente nell'app — <strong>non hai bisogno</strong> di rivolgerti a noi per questo.</p>
 
 <h2>15. Sicurezza dei dati</h2>
-<p>Tutti i dati memorizzati localmente beneficiano del modello di sicurezza iOS (sandbox dell'app, Data Protection con codice del dispositivo attivo, cifratura hardware). Le password di profilo vengono memorizzate con hash PBKDF2-HMAC-SHA256, 100 000 iterazioni e salt casuale di 16 byte; le password in chiaro non vengono mai memorizzate.</p>
+<p>Tutti i dati memorizzati localmente beneficiano del modello di sicurezza iOS (sandbox dell'app, Data Protection con codice del dispositivo attivo, cifratura hardware). I profili non hanno password; BrainXP non memorizza credenziali di accesso.</p>
 
 <h2>16. Modifiche della presente informativa</h2>
 <p>In caso di modifiche sostanziali (p. es. quando una nuova funzione tratta per la prima volta dati al di fuori del dispositivo), ti informiamo prima dell'attivazione della funzione. Modifiche redazionali minori vengono aggiornate senza commento. La versione corrente è consultabile tramite le impostazioni dell'app.</p>

@@ -66,7 +66,7 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 
 <header>
 <h1>Politique de confidentialité — BrainXP</h1>
-<p class="subtitle">Version : 14 mai 2026</p>
+<p class="subtitle">Version : 7 décembre 2026</p>
 </header>
 
 <p>La présente politique s'applique à l'application iOS <strong>BrainXP</strong>, distribuée via l'Apple App Store.</p>
@@ -84,8 +84,8 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 <ul>
 <li><strong>Toutes les données restent sur ton iPhone/iPad.</strong> Pas de synchronisation cloud, pas de serveur, pas de synchronisation avec des tiers.</li>
 <li><strong>Pas de publicité, pas de tracking, pas d'analytics.</strong> Nous ne savons pas si, quand ni combien de temps tu utilises BrainXP.</li>
-<li><strong>Pas de comptes chez nous.</strong> Les profils (nom + mot de passe optionnel) sont stockés exclusivement localement sur l'appareil.</li>
-<li><strong>Microphone/parole</strong> ne sont utilisés que si tu actives la saisie vocale. La parole est traitée en priorité <strong>sur l'appareil</strong> par le framework Speech d'Apple — voir section 5.</li>
+<li><strong>Pas de comptes chez nous.</strong> Les profils (nom et image de profil, sans mot de passe ni e-mail) sont stockés exclusivement localement sur l'appareil.</li>
+<li><strong>Microphone/parole</strong> ne sont utilisés que si tu actives la saisie vocale. La parole est traitée exclusivement <strong>sur l'appareil</strong> par le framework Speech d'Apple — voir section 5.</li>
 </ul>
 <p>Si tu n'utilises rien d'autre que l'application elle-même : nous ne recevons <strong>aucune</strong> donnée de ta part.</p>
 
@@ -94,9 +94,8 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 <table>
 <thead><tr><th>Catégorie</th><th>Pourquoi</th><th>Facultatif ?</th></tr></thead>
 <tbody>
-<tr><td>Nom du profil (Username)</td><td>Distinguer plusieurs enfants sur un même appareil</td><td>facultatif</td></tr>
-<tr><td>Mot de passe du profil (hash)</td><td>Protéger le changement de profil (mode parent)</td><td>facultatif, chiffré avec PBKDF2-HMAC-SHA256 + salt</td></tr>
-<tr><td>Adresse e-mail</td><td>Réservée à une future fonction de réinitialisation de mot de passe ; <strong>n'est actuellement envoyée ou vérifiée nulle part</strong></td><td>facultatif</td></tr>
+<tr><td>Nom du profil</td><td>Distinguer plusieurs enfants sur un même appareil</td><td>nécessaire (prénom ou nom imaginaire)</td></tr>
+<tr><td>Image de profil (symbole animal)</td><td>Reconnaître son profil sans lire</td><td>nécessaire</td></tr>
 <tr><td>Niveau scolaire (classe)</td><td>Adapter la difficulté des exercices</td><td>nécessaire à l'utilisation</td></tr>
 <tr><td>Statistiques d'apprentissage</td><td>Historique, classement, séries, succès, pièces</td><td>nécessaire</td></tr>
 <tr><td>Paramètres de l'application</td><td>Volume, couleurs, consentement vocal, etc.</td><td>nécessaire</td></tr>
@@ -135,9 +134,9 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 <p><strong>Activation :</strong> Lors de la première tentative d'utilisation de la saisie vocale, BrainXP demande un <strong>consentement vocal</strong> explicite (opt-in conforme à l'art. 6 LPD). Ce n'est qu'après confirmation que la boîte de dialogue d'autorisation système d'Apple pour le microphone et la reconnaissance vocale s'affiche.</p>
 <p><strong>Traitement des données audio :</strong></p>
 <ul>
-<li>BrainXP utilise <code>SFSpeechRecognizer</code> (framework Speech d'Apple) avec l'option <code>requiresOnDeviceRecognition = true</code> lorsque l'appareil le permet (iPhone X / iPad Pro 2018 et plus récents).</li>
-<li>Dans ce cas, les données audio <strong>ne quittent pas</strong> l'appareil.</li>
-<li>Sur des appareils plus anciens, Apple peut, dans de rares cas, envoyer les données audio à Apple pour une reconnaissance cloud — cela se passe exclusivement entre l'appareil et Apple, BrainXP ne reçoit pas les données audio. Qui souhaite l'exclure peut désactiver la reconnaissance vocale dans les Réglages iOS sous <em>Général → Clavier → Dictée</em> ou ne pas donner son consentement vocal dans BrainXP.</li>
+<li>BrainXP utilise <code>SFSpeechRecognizer</code> (framework Speech d'Apple) avec l'option <code>requiresOnDeviceRecognition = true</code>. La reconnaissance s'effectue exclusivement sur l'appareil.</li>
+<li>Les données audio <strong>ne quittent pas</strong> l'appareil.</li>
+<li>Si un appareil ne permet pas la reconnaissance sur l'appareil, la saisie vocale reste désactivée. Il n'y a pas de solution de repli dans le cloud.</li>
 <li>BrainXP ne stocke aucun enregistrement audio. Seul le texte reconnu est traité de manière transitoire (transmis à la logique de calcul) et n'est pas persisté.</li>
 </ul>
 <p><strong>Révocation :</strong> Tu peux révoquer le consentement vocal à tout moment dans les réglages de BrainXP. L'autorisation du microphone peut en outre être désactivée à l'échelle du système dans les Réglages iOS → BrainXP → Microphone.</p>
@@ -150,7 +149,7 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 </ul>
 
 <h2>7. Mode parent (Parental Gate)</h2>
-<p>BrainXP utilise un modèle classique de « Parental Gate » : certaines actions (changement de profil, fonctions de réinitialisation, exportation de données) sont protégées par un petit exercice de mathématiques ou par un code PIN défini par un parent. Le code PIN est haché localement avec PBKDF2-HMAC-SHA256 + salt aléatoire (100 000 itérations). Les codes PIN en clair ne sont jamais stockés.</p>
+<p>Certaines zones (réglages, ajout ou suppression d'un profil, exportation de données) sont protégées par l'authentification de l'appareil iOS (Face ID, Touch ID ou code de l'appareil). Cette vérification est effectuée par iOS. BrainXP ne reçoit ni le code ni de données biométriques et ne stocke rien à cet effet.</p>
 
 <h2>8. Multijoueur &amp; classement</h2>
 <p>Le <strong>mode duel</strong> est un jeu sur le même appareil : deux joueur·euse·s partagent un iPad/iPhone et jouent à tour de rôle. Il n'y a <strong>aucune</strong> communication réseau entre appareils.</p>
@@ -174,6 +173,7 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 
 <h2>12. Durée de conservation</h2>
 <p>Toutes les données restent sur ton appareil tant que tu as l'application installée. Lors de la désinstallation, toutes les données sont automatiquement et entièrement supprimées par iOS.</p>
+<p>Si une sauvegarde iCloud ou sur ordinateur est active, iOS sauvegarde les données de l'application avec l'appareil. Tu gères cette sauvegarde dans les Réglages iOS ; BrainXP n'y a pas accès.</p>
 <p>Dans l'application même, tu peux à tout moment :</p>
 <ul>
 <li>Supprimer des profils individuels (Réglages → Supprimer le profil)</li>
@@ -204,7 +204,7 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 <p>Comme BrainXP ne traite aucune donnée en dehors de l'appareil, la plupart de ces droits peuvent être exercés directement dans l'application — tu n'as <strong>pas besoin</strong> de nous adresser de demande pour cela.</p>
 
 <h2>15. Sécurité des données</h2>
-<p>Toutes les données stockées localement bénéficient du modèle de sécurité iOS (sandbox d'application, Data Protection lorsque le code de l'appareil est activé, chiffrement matériel). Les mots de passe de profil sont hachés avec PBKDF2-HMAC-SHA256, 100 000 itérations et un salt aléatoire de 16 octets ; les mots de passe en clair ne sont à aucun moment stockés.</p>
+<p>Toutes les données stockées localement bénéficient du modèle de sécurité iOS (sandbox d'application, Data Protection lorsque le code de l'appareil est activé, chiffrement matériel). Les profils n'ont pas de mot de passe ; BrainXP ne stocke aucun identifiant de connexion.</p>
 
 <h2>16. Modifications de la présente déclaration</h2>
 <p>En cas de modifications substantielles (p. ex. lorsqu'une nouvelle fonction traite pour la première fois des données en dehors de l'appareil), nous t'informons avant l'activation de la fonction. Les modifications rédactionnelles mineures sont mises à jour sans commentaire. La version actuelle est consultable via les réglages de l'application.</p>

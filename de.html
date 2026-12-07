@@ -126,7 +126,7 @@ footer {
 
 <header>
 <h1>Datenschutzerklärung — BrainXP</h1>
-<p class="subtitle">Stand: 14. Mai 2026</p>
+<p class="subtitle">Stand: 7. Dezember 2026</p>
 </header>
 
 <p>Diese Erklärung gilt für die iOS-App <strong>BrainXP</strong>, vertrieben über den Apple App Store.</p>
@@ -142,8 +142,8 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <ul>
 <li><strong>Alle Daten bleiben auf deinem iPhone/iPad.</strong> Kein Cloud-Sync, kein Server, keine Synchronisation zu Dritten.</li>
 <li><strong>Keine Werbung, kein Tracking, keine Analytics.</strong> Wir wissen nicht, ob, wann oder wie lange du BrainXP nutzt.</li>
-<li><strong>Keine Konten bei uns.</strong> Profile (Name + optionales Passwort) werden ausschliesslich lokal auf dem Gerät gespeichert.</li>
-<li><strong>Mikrofon/Sprache</strong> werden nur verwendet, wenn du die Sprach-Eingabe aktiv nutzt. Sprache wird primär <strong>on-device</strong> durch Apples Speech-Framework verarbeitet — siehe Abschnitt 5.</li>
+<li><strong>Keine Konten bei uns.</strong> Profile (Name und Profilbild, ohne Passwort und ohne E-Mail) werden ausschliesslich lokal auf dem Gerät gespeichert.</li>
+<li><strong>Mikrofon/Sprache</strong> werden nur verwendet, wenn du die Sprach-Eingabe aktiv nutzt. Sprache wird ausschliesslich <strong>auf dem Gerät</strong> durch Apples Speech-Framework verarbeitet — siehe Abschnitt 5.</li>
 </ul>
 <p>Wenn du nichts ausser der App selbst nutzt: Wir bekommen <strong>keine</strong> Daten von dir.</p>
 
@@ -152,9 +152,8 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <table>
 <thead><tr><th>Datenkategorie</th><th>Wofür</th><th>Optional?</th></tr></thead>
 <tbody>
-<tr><td>Profil-Name (Username)</td><td>Mehrere Kinder auf einem Gerät unterscheiden</td><td>freiwillig</td></tr>
-<tr><td>Profil-Passwort (Hash)</td><td>Profil-Wechsel schützen (Eltern-Modus)</td><td>freiwillig, mit PBKDF2-HMAC-SHA256 + Salt verschlüsselt</td></tr>
-<tr><td>E-Mail-Adresse</td><td>Reserviert für künftiges Passwort-Reset-Feature; <strong>wird aktuell nirgendwo versendet oder geprüft</strong></td><td>freiwillig</td></tr>
+<tr><td>Profil-Name</td><td>Mehrere Kinder auf einem Gerät unterscheiden</td><td>nötig (Vorname oder Fantasiename genügt)</td></tr>
+<tr><td>Profilbild (Tier-Symbol)</td><td>Profil ohne Lesen erkennen</td><td>nötig</td></tr>
 <tr><td>Schulstufe (Klasse)</td><td>Aufgaben-Schwierigkeit anpassen</td><td>nötig zum Nutzen</td></tr>
 <tr><td>Lern-Statistiken</td><td>Verlauf, Bestenliste, Streaks, Achievements, Coins</td><td>nötig</td></tr>
 <tr><td>App-Einstellungen</td><td>Lautstärke, Farben, Voice-Consent etc.</td><td>nötig</td></tr>
@@ -193,9 +192,9 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <p><strong>Aktivierung:</strong> Beim ersten Versuch, die Sprach-Eingabe zu nutzen, fragt BrainXP einen expliziten <strong>Sprach-Consent</strong> ab (DSG-Art.-6-konformes Opt-In). Erst nach Bestätigung wird Apples System-Berechtigungsdialog für Mikrofon und Spracherkennung gezeigt.</p>
 <p><strong>Verarbeitung der Audio-Daten:</strong></p>
 <ul>
-<li>BrainXP nutzt <code>SFSpeechRecognizer</code> (Apples Speech-Framework) mit der Option <code>requiresOnDeviceRecognition = true</code>, wenn das Gerät dies unterstützt (iPhone X / iPad Pro 2018 und neuer).</li>
-<li>Audio-Daten verlassen das Gerät in diesem Fall <strong>nicht</strong>.</li>
-<li>Auf älteren Geräten kann Apple die Audio-Daten in seltenen Fällen zur Cloud-Erkennung an Apple senden — dies geschieht ausschliesslich zwischen Gerät und Apple, BrainXP erhält die Audio-Daten nicht. Wer das ausschliessen möchte, kann die Spracherkennung in den iOS-Systemeinstellungen unter <em>Allgemein → Tastatur → Diktat</em> deaktivieren oder den Voice-Consent in BrainXP nicht erteilen.</li>
+<li>BrainXP nutzt <code>SFSpeechRecognizer</code> (Apples Speech-Framework) mit der Option <code>requiresOnDeviceRecognition = true</code>. Die Erkennung läuft ausschliesslich auf dem Gerät.</li>
+<li>Audio-Daten verlassen das Gerät <strong>nicht</strong>.</li>
+<li>Unterstützt ein Gerät keine Erkennung auf dem Gerät, bleibt die Sprach-Eingabe deaktiviert. Es gibt keinen Cloud-Ausweg.</li>
 <li>BrainXP speichert keine Audio-Aufnahmen. Nur der erkannte Text wird transient verarbeitet (an die Mathe-Logik weitergegeben) und nicht persistiert.</li>
 </ul>
 <p><strong>Widerruf:</strong> Du kannst den Sprach-Consent jederzeit in den BrainXP-Einstellungen widerrufen. Die Mikrofon-Berechtigung lässt sich zusätzlich systemweit in den iOS-Einstellungen → BrainXP → Mikrofon deaktivieren.</p>
@@ -208,7 +207,7 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 </ul>
 
 <h2>7. Eltern-Modus (Parental Gate)</h2>
-<p>BrainXP nutzt ein klassisches "Parental Gate"-Pattern: Bestimmte Aktionen (Profil-Wechsel, Reset-Funktionen, Datenexport) sind durch eine kleine Mathe-Aufgabe oder ein vom Elternteil gesetztes PIN geschützt. Das PIN wird mit PBKDF2-HMAC-SHA256 + zufälligem Salt (100'000 Iterationen) lokal gehasht. Klartext-PINs werden nicht gespeichert.</p>
+<p>Bestimmte Bereiche (Einstellungen, Profil hinzufügen oder löschen, Datenexport) sind durch die iOS-Geräteauthentifizierung geschützt (Face ID, Touch ID oder Gerätecode). Diese Prüfung führt iOS durch. BrainXP erhält weder den Code noch biometrische Daten und speichert dafür nichts.</p>
 
 <h2>8. Multiplayer &amp; Bestenliste</h2>
 <p>Der <strong>Duell-Modus</strong> ist ein Same-Device-Spiel: Zwei Spieler:innen teilen sich ein iPad/iPhone und spielen abwechselnd. Es gibt <strong>keine</strong> Netzwerkkommunikation zwischen Geräten.</p>
@@ -232,6 +231,7 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 
 <h2>12. Aufbewahrungsdauer</h2>
 <p>Alle Daten verbleiben auf deinem Gerät, solange du die App installiert hast. Beim Deinstallieren der App werden alle Daten durch iOS automatisch und vollständig gelöscht.</p>
+<p>Ist auf dem Gerät ein iCloud- oder Computer-Backup aktiv, sichert iOS die App-Daten zusammen mit dem Gerät. Dieses Backup steuerst du in den iOS-Einstellungen; BrainXP hat darauf keinen Zugriff.</p>
 <p>In der App selbst kannst du jederzeit:</p>
 <ul>
 <li>Einzelne Profile löschen (Settings → Profil löschen)</li>
@@ -262,7 +262,7 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <p>Da BrainXP keine Daten ausser-Gerät verarbeitet, lassen sich die meisten dieser Rechte direkt in der App durchsetzen — du brauchst dafür <strong>keine</strong> Anfrage an uns zu stellen.</p>
 
 <h2>15. Datensicherheit</h2>
-<p>Alle lokal gespeicherten Daten profitieren vom iOS-Sicherheitsmodell (App-Sandbox, Data Protection bei aktiviertem Gerät-Passcode, Hardware-Verschlüsselung). Profil-Passwörter werden mit PBKDF2-HMAC-SHA256, 100'000 Iterationen und 16-Byte-Zufalls-Salt gehasht; Klartext-Passwörter werden zu keinem Zeitpunkt gespeichert.</p>
+<p>Alle lokal gespeicherten Daten profitieren vom iOS-Sicherheitsmodell (App-Sandbox, Data Protection bei aktiviertem Gerät-Passcode, Hardware-Verschlüsselung). Profile haben keine Passwörter; BrainXP speichert keine Zugangsdaten.</p>
 
 <h2>16. Änderungen dieser Erklärung</h2>
 <p>Bei wesentlichen Änderungen (z.B. wenn eine neue Funktion erstmals Daten ausser-Gerät verarbeitet) informieren wir dich vor der Aktivierung der Funktion. Kleine redaktionelle Änderungen aktualisieren wir kommentarlos. Die jeweils aktuelle Version ist über die App-Einstellungen abrufbar.</p>
