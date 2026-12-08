@@ -126,7 +126,7 @@ footer {
 
 <header>
 <h1>Datenschutzerklärung — BrainXP</h1>
-<p class="subtitle">Stand: 7. Dezember 2026</p>
+<p class="subtitle">Stand: 8. Dezember 2026</p>
 </header>
 
 <p>Diese Erklärung gilt für die iOS-App <strong>BrainXP</strong>, vertrieben über den Apple App Store.</p>
@@ -135,12 +135,12 @@ footer {
 <p><strong>Michel Beuchat</strong><br>
 Schweiz<br>
 E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
-<p>Diese Erklärung beschreibt, welche Personendaten beim Betrieb der iOS-App BrainXP bearbeitet werden, sowie deine Rechte als betroffene Person nach Schweizerischem Datenschutzgesetz (revDSG, Art. 19 ff.).</p>
+<p>Diese Erklärung beschreibt, welche Personendaten beim Betrieb der iOS-App BrainXP bearbeitet werden, sowie deine Rechte als betroffene Person nach Schweizerischem Datenschutzgesetz (DSG, Art. 19 ff.).</p>
 
 <h2>2. Zusammenfassung — kurz gesagt</h2>
 <p>BrainXP ist eine Lern-App für Kinder. Wir wollen, dass du sie ruhigen Gewissens nutzt und dass deine Kinder ruhigen Gewissens damit lernen.</p>
 <ul>
-<li><strong>Alle Daten bleiben auf deinem iPhone/iPad.</strong> Kein Cloud-Sync, kein Server, keine Synchronisation zu Dritten.</li>
+<li><strong>Alle Daten bleiben auf deinem iPhone/iPad.</strong> Kein Cloud-Sync, kein Server, keine Weitergabe an Dritte. Einzige Ausnahme, die du selbst steuerst: das Geräte-Backup von iOS (siehe Abschnitt 12).</li>
 <li><strong>Keine Werbung, kein Tracking, keine Analytics.</strong> Wir wissen nicht, ob, wann oder wie lange du BrainXP nutzt.</li>
 <li><strong>Keine Konten bei uns.</strong> Profile (Name und Profilbild, ohne Passwort und ohne E-Mail) werden ausschliesslich lokal auf dem Gerät gespeichert.</li>
 <li><strong>Mikrofon/Sprache</strong> werden nur verwendet, wenn du die Sprach-Eingabe aktiv nutzt. Sprache wird ausschliesslich <strong>auf dem Gerät</strong> durch Apples Speech-Framework verarbeitet — siehe Abschnitt 5.</li>
@@ -156,9 +156,9 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <tr><td>Profilbild (Tier-Symbol)</td><td>Profil ohne Lesen erkennen</td><td>nötig</td></tr>
 <tr><td>Schulstufe (Klasse)</td><td>Aufgaben-Schwierigkeit anpassen</td><td>nötig zum Nutzen</td></tr>
 <tr><td>Lern-Statistiken</td><td>Verlauf, Bestenliste, Streaks, Achievements, Coins</td><td>nötig</td></tr>
-<tr><td>App-Einstellungen</td><td>Lautstärke, Farben, Voice-Consent etc.</td><td>nötig</td></tr>
+<tr><td>App-Einstellungen</td><td>Lautstärke, Farben, Sprach-Einwilligung etc.</td><td>nötig</td></tr>
 <tr><td>Sticker-Galerie &amp; Inventar</td><td>Belohnungssystem</td><td>nötig</td></tr>
-<tr><td>Spracherkennung-Consent</td><td>DSG-konformes Opt-In für Mikrofon-Nutzung</td><td>freiwillig</td></tr>
+<tr><td>Einwilligung Spracherkennung</td><td>DSG-konformes Opt-In für Mikrofon-Nutzung</td><td>freiwillig</td></tr>
 </tbody>
 </table>
 <p><strong>Was BrainXP <em>nicht</em> speichert:</strong></p>
@@ -179,25 +179,19 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <li>Keine eigenen Backend-Server. Die App enthält keinen einzigen Server-Aufruf zu BrainXP-Servern, weil es <strong>keine BrainXP-Server gibt</strong>.</li>
 <li>Kein iCloud-Sync zwischen Geräten (deine Daten leben pro Gerät).</li>
 </ul>
-<p>Dieses Verhalten ist im Apple-Privacy-Manifest (<code>PrivacyInfo.xcprivacy</code>) der App formal deklariert:</p>
-<ul>
-<li><code>NSPrivacyTracking = false</code></li>
-<li><code>NSPrivacyTrackingDomains = []</code> (leer)</li>
-<li><code>NSPrivacyCollectedDataTypes = []</code> (leer)</li>
-</ul>
-<p>Verbleibende deklarierte API-Zugriffe sind ausschliesslich <strong>lokale System-APIs</strong> (UserDefaults, File-Timestamps, Disk-Space, System-Boot-Time) — keiner davon sendet Daten ans Netz.</p>
+<p>Dasselbe haben wir gegenüber Apple für den App Store deklariert: kein Tracking und keine erhobenen Daten.</p>
 
 <h2>5. Mikrofon &amp; Spracherkennung (optional)</h2>
 <p>BrainXP bietet eine Sprach-Eingabe-Funktion, damit Kinder Antworten sprechen können statt zu tippen. Diese Funktion ist <strong>freiwillig</strong> und standardmässig nicht aktiv.</p>
-<p><strong>Aktivierung:</strong> Beim ersten Versuch, die Sprach-Eingabe zu nutzen, fragt BrainXP einen expliziten <strong>Sprach-Consent</strong> ab (DSG-Art.-6-konformes Opt-In). Erst nach Bestätigung wird Apples System-Berechtigungsdialog für Mikrofon und Spracherkennung gezeigt.</p>
+<p><strong>Aktivierung:</strong> Beim ersten Versuch, die Sprach-Eingabe zu nutzen, fragt BrainXP nach einer ausdrücklichen Einwilligung. Zustimmen kann nur eine erwachsene Person: Die Zustimmung liegt hinter der Eltern-Freigabe (Abschnitt 7). Erst danach zeigt iOS seinen eigenen Berechtigungsdialog für Mikrofon und Spracherkennung.</p>
 <p><strong>Verarbeitung der Audio-Daten:</strong></p>
 <ul>
-<li>BrainXP nutzt <code>SFSpeechRecognizer</code> (Apples Speech-Framework) mit der Option <code>requiresOnDeviceRecognition = true</code>. Die Erkennung läuft ausschliesslich auf dem Gerät.</li>
+<li>Die Spracherkennung von Apple läuft ausschliesslich auf dem Gerät.</li>
 <li>Audio-Daten verlassen das Gerät <strong>nicht</strong>.</li>
 <li>Unterstützt ein Gerät keine Erkennung auf dem Gerät, bleibt die Sprach-Eingabe deaktiviert. Es gibt keinen Cloud-Ausweg.</li>
-<li>BrainXP speichert keine Audio-Aufnahmen. Nur der erkannte Text wird transient verarbeitet (an die Mathe-Logik weitergegeben) und nicht persistiert.</li>
+<li>BrainXP speichert keine Audio-Aufnahmen. Der erkannte Text wird nur für die Prüfung der Antwort verwendet und nicht gespeichert.</li>
 </ul>
-<p><strong>Widerruf:</strong> Du kannst den Sprach-Consent jederzeit in den BrainXP-Einstellungen widerrufen. Die Mikrofon-Berechtigung lässt sich zusätzlich systemweit in den iOS-Einstellungen → BrainXP → Mikrofon deaktivieren.</p>
+<p><strong>Widerruf:</strong> Du kannst die Einwilligung zur Sprach-Eingabe jederzeit in den BrainXP-Einstellungen widerrufen. Die Mikrofon-Berechtigung lässt sich zusätzlich systemweit in den iOS-Einstellungen → BrainXP → Mikrofon deaktivieren.</p>
 
 <h2>6. Handschrift-Erkennung (optional)</h2>
 <p>BrainXP nutzt Apples Vision-Framework für Handschrift-Eingabe.</p>
@@ -207,7 +201,7 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 </ul>
 
 <h2>7. Eltern-Modus (Parental Gate)</h2>
-<p>Bestimmte Bereiche (Einstellungen, Profil hinzufügen oder löschen, Datenexport) sind durch die iOS-Geräteauthentifizierung geschützt (Face ID, Touch ID oder Gerätecode). Diese Prüfung führt iOS durch. BrainXP erhält weder den Code noch biometrische Daten und speichert dafür nichts.</p>
+<p>Bestimmte Bereiche (Einstellungen, Profil hinzufügen oder löschen, Datenexport) sind durch die iOS-Geräteauthentifizierung geschützt (Face ID, Touch ID oder Gerätecode). Diese Prüfung führt iOS durch. BrainXP erhält weder den Code noch biometrische Daten und speichert dafür nichts. Ist auf dem Gerät kein Code eingerichtet, fragt BrainXP ersatzweise eine ausgeschriebene Zahl ab, die in Ziffern einzutippen ist.</p>
 
 <h2>8. Multiplayer &amp; Bestenliste</h2>
 <p>Der <strong>Duell-Modus</strong> ist ein Same-Device-Spiel: Zwei Spieler:innen teilen sich ein iPad/iPhone und spielen abwechselnd. Es gibt <strong>keine</strong> Netzwerkkommunikation zwischen Geräten.</p>
@@ -217,14 +211,10 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <p>BrainXP wird über den Apple App Store vertrieben. Beim Kauf, Download und Update werden zwischen dir und Apple Daten ausgetauscht (Apple-ID, App-Store-Aktivität, technische Geräte-Daten). Diese Verarbeitung erfolgt <strong>ausschliesslich zwischen dir und Apple</strong>. Wir erhalten von Apple lediglich aggregierte, anonymisierte App-Store-Statistiken (z.B. "X Downloads in der Schweiz"), die keinen Rückschluss auf einzelne Nutzer:innen erlauben.</p>
 <p>Apples Datenschutzerklärung: <a href="https://www.apple.com/legal/privacy/de-ww/" target="_blank" rel="noopener">apple.com/legal/privacy/de-ww/</a></p>
 
-<h2>10. Rechtsgrundlagen (DSG / DSGVO)</h2>
-<p>Soweit überhaupt Personendaten bearbeitet werden (vgl. Abschnitt 3 — alles lokal), stützen wir uns auf:</p>
-<ul>
-<li><strong>Berechtigtes Interesse</strong> an der bestimmungsgemässen Nutzung der App (revDSG Art. 31 Abs. 1; DSGVO Art. 6 Abs. 1 lit. f).</li>
-<li><strong>Einwilligung</strong> für die Sprach-Eingabe und das Mikrofon (revDSG Art. 6 Abs. 6; DSGVO Art. 6 Abs. 1 lit. a).</li>
-<li><strong>Vertragserfüllung</strong> für die App-Funktionalität an sich (revDSG Art. 31 Abs. 2 lit. a; DSGVO Art. 6 Abs. 1 lit. b).</li>
-</ul>
-<p>Da keine Daten an uns oder Dritte übermittelt werden, entfällt ein Grossteil der typischen DSG/DSGVO-Pflichten zu Datentransfer, Auftragsverarbeitung und Drittländern.</p>
+<h2>10. Rechtliche Einordnung</h2>
+<p>BrainXP bearbeitet die in Abschnitt 3 genannten Daten ausschliesslich lokal auf deinem Gerät, um die App-Funktionen bereitzustellen. Wir als Anbieter erhalten diese Daten nicht und haben keinen Zugriff darauf.</p>
+<p>Für die Sprach-Eingabe holt BrainXP eine <strong>Einwilligung</strong> ein (Art. 6 Abs. 6 DSG), die du jederzeit widerrufen kannst.</p>
+<p>Massgebend ist das Schweizer Datenschutzgesetz (DSG). Soweit im Einzelfall die EU-Datenschutz-Grundverordnung (DSGVO) anwendbar ist, stützt sich die Bearbeitung auf die Bereitstellung der App (Art. 6 Abs. 1 lit. b DSGVO) und für die Sprach-Eingabe auf die Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p>
 
 <h2>11. Datentransfer ins Ausland</h2>
 <p>Es findet <strong>kein</strong> Datentransfer ins Ausland statt. (Apples App-Store-Vertrieb ist nicht hierunter zu fassen — siehe Abschnitt 9.)</p>
@@ -234,23 +224,23 @@ E-Mail: <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p>
 <p>Ist auf dem Gerät ein iCloud- oder Computer-Backup aktiv, sichert iOS die App-Daten zusammen mit dem Gerät. Dieses Backup steuerst du in den iOS-Einstellungen; BrainXP hat darauf keinen Zugriff.</p>
 <p>In der App selbst kannst du jederzeit:</p>
 <ul>
-<li>Einzelne Profile löschen (Settings → Profil löschen)</li>
-<li>Alle Statistiken zurücksetzen (Settings → Daten verwalten → Alle Statistiken zurücksetzen)</li>
-<li>Daten pro Spielmodus zurücksetzen (Settings → Daten verwalten → Modus-Reset)</li>
-<li>Daten exportieren (JSON, Settings → Daten exportieren) — gemäss Datenportabilitäts-Recht</li>
+<li>Einzelne Profile löschen (Einstellungen → Profil löschen)</li>
+<li>Alle Statistiken zurücksetzen (Einstellungen → Daten verwalten → Alle Statistiken zurücksetzen)</li>
+<li>Daten pro Spielmodus zurücksetzen (Einstellungen → Daten verwalten → Modus-Reset)</li>
+<li>Daten exportieren (JSON, Einstellungen → Daten exportieren) — gemäss Datenportabilitäts-Recht</li>
 </ul>
 
 <h2>13. Kinder und Jugendliche</h2>
-<p>BrainXP ist explizit für Kinder ab dem Vorschulalter konzipiert. Wir bearbeiten <strong>bewusst keine Personendaten</strong> von Kindern, die das Gerät verlassen. Die App folgt damit dem Prinzip der Datenminimierung (revDSG Art. 6 Abs. 2; DSGVO Art. 5 Abs. 1 lit. c) sowie den Apple Kids Category Guidelines.</p>
-<p>Eltern entscheiden eigenverantwortlich über die Aktivierung der Sprach-Eingabe.</p>
+<p>BrainXP ist für Kinder ab dem Vorschulalter gemacht. Es gibt keine Werbung, keine Analyse-Dienste und keine Konten, und es verlassen <strong>keine Personendaten</strong> von Kindern das Gerät. Links nach aussen und die Einstellungen liegen hinter der Eltern-Freigabe.</p>
+<p>Diese Erklärung richtet sich an Eltern und Erziehungsberechtigte. Über die Sprach-Eingabe entscheiden sie: Die Einwilligung dazu kann nur hinter der Eltern-Freigabe erteilt werden.</p>
 
 <h2>14. Deine Rechte</h2>
-<p>Nach revDSG (Art. 25 ff.) und DSGVO (Art. 15 ff.) hast du Anspruch auf:</p>
+<p>Nach DSG (Art. 25 ff.) und DSGVO (Art. 15 ff.) hast du Anspruch auf:</p>
 <ul>
-<li><strong>Auskunft</strong> über deine bearbeiteten Personendaten — bei BrainXP siehst du diese direkt in der App (Settings → Daten verwalten).</li>
+<li><strong>Auskunft</strong> über deine bearbeiteten Personendaten — bei BrainXP siehst du diese direkt in der App (Einstellungen → Daten verwalten).</li>
 <li><strong>Berichtigung</strong> unrichtiger Daten — direkt in der App änderbar.</li>
 <li><strong>Löschung</strong> — Profil löschen oder App deinstallieren.</li>
-<li><strong>Datenübertragbarkeit</strong> — Settings → Daten exportieren.</li>
+<li><strong>Datenübertragbarkeit</strong> — Einstellungen → Daten exportieren.</li>
 <li><strong>Widerruf</strong> erteilter Einwilligungen (z.B. Sprach-Eingabe).</li>
 <li><strong>Beschwerde</strong> bei der zuständigen Aufsichtsbehörde:
   <ul>

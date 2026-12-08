@@ -66,7 +66,7 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 
 <header>
 <h1>Politique de confidentialité — BrainXP</h1>
-<p class="subtitle">Version : 7 décembre 2026</p>
+<p class="subtitle">Version : 8 décembre 2026</p>
 </header>
 
 <p>La présente politique s'applique à l'application iOS <strong>BrainXP</strong>, distribuée via l'Apple App Store.</p>
@@ -82,7 +82,7 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 <h2>2. En bref</h2>
 <p>BrainXP est une application d'apprentissage pour enfants. Nous voulons que tu puisses l'utiliser en toute tranquillité et que tes enfants puissent apprendre l'esprit en paix.</p>
 <ul>
-<li><strong>Toutes les données restent sur ton iPhone/iPad.</strong> Pas de synchronisation cloud, pas de serveur, pas de synchronisation avec des tiers.</li>
+<li><strong>Toutes les données restent sur ton iPhone/iPad.</strong> Pas de synchronisation cloud, pas de serveur, aucune transmission à des tiers. Seule exception, que tu gères toi-même : la sauvegarde de l'appareil par iOS (voir section 12).</li>
 <li><strong>Pas de publicité, pas de tracking, pas d'analytics.</strong> Nous ne savons pas si, quand ni combien de temps tu utilises BrainXP.</li>
 <li><strong>Pas de comptes chez nous.</strong> Les profils (nom et image de profil, sans mot de passe ni e-mail) sont stockés exclusivement localement sur l'appareil.</li>
 <li><strong>Microphone/parole</strong> ne sont utilisés que si tu actives la saisie vocale. La parole est traitée exclusivement <strong>sur l'appareil</strong> par le framework Speech d'Apple — voir section 5.</li>
@@ -121,23 +121,17 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 <li>Pas de serveurs backend propres. L'application ne contient aucun appel serveur vers des serveurs BrainXP, parce qu'<strong>il n'y a pas de serveurs BrainXP</strong>.</li>
 <li>Pas de synchronisation iCloud entre appareils (tes données vivent par appareil).</li>
 </ul>
-<p>Ce comportement est formellement déclaré dans le Privacy Manifest d'Apple (<code>PrivacyInfo.xcprivacy</code>) de l'application :</p>
-<ul>
-<li><code>NSPrivacyTracking = false</code></li>
-<li><code>NSPrivacyTrackingDomains = []</code> (vide)</li>
-<li><code>NSPrivacyCollectedDataTypes = []</code> (vide)</li>
-</ul>
-<p>Les accès aux API déclarés restants sont exclusivement des <strong>API système locales</strong> (UserDefaults, horodatages de fichiers, espace disque, temps de démarrage du système) — aucune n'envoie de données sur le réseau.</p>
+<p>Nous avons déclaré la même chose à Apple pour l'App Store : pas de suivi et aucune donnée collectée.</p>
 
 <h2>5. Microphone &amp; reconnaissance vocale (facultatif)</h2>
 <p>BrainXP offre une fonction de saisie vocale pour que les enfants puissent dire leurs réponses au lieu de taper. Cette fonction est <strong>facultative</strong> et n'est pas active par défaut.</p>
-<p><strong>Activation :</strong> Lors de la première tentative d'utilisation de la saisie vocale, BrainXP demande un <strong>consentement vocal</strong> explicite (opt-in conforme à l'art. 6 LPD). Ce n'est qu'après confirmation que la boîte de dialogue d'autorisation système d'Apple pour le microphone et la reconnaissance vocale s'affiche.</p>
+<p><strong>Activation :</strong> Lors de la première tentative d'utilisation de la saisie vocale, BrainXP demande un consentement explicite. Seul un adulte peut l'accorder : le consentement se trouve derrière la validation parentale (section 7). Ce n'est qu'ensuite qu'iOS affiche sa propre demande d'autorisation pour le microphone et la reconnaissance vocale.</p>
 <p><strong>Traitement des données audio :</strong></p>
 <ul>
-<li>BrainXP utilise <code>SFSpeechRecognizer</code> (framework Speech d'Apple) avec l'option <code>requiresOnDeviceRecognition = true</code>. La reconnaissance s'effectue exclusivement sur l'appareil.</li>
+<li>La reconnaissance vocale d'Apple s'effectue exclusivement sur l'appareil.</li>
 <li>Les données audio <strong>ne quittent pas</strong> l'appareil.</li>
 <li>Si un appareil ne permet pas la reconnaissance sur l'appareil, la saisie vocale reste désactivée. Il n'y a pas de solution de repli dans le cloud.</li>
-<li>BrainXP ne stocke aucun enregistrement audio. Seul le texte reconnu est traité de manière transitoire (transmis à la logique de calcul) et n'est pas persisté.</li>
+<li>BrainXP ne stocke aucun enregistrement audio. Le texte reconnu sert uniquement à vérifier la réponse et n'est pas enregistré.</li>
 </ul>
 <p><strong>Révocation :</strong> Tu peux révoquer le consentement vocal à tout moment dans les réglages de BrainXP. L'autorisation du microphone peut en outre être désactivée à l'échelle du système dans les Réglages iOS → BrainXP → Microphone.</p>
 
@@ -149,7 +143,7 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 </ul>
 
 <h2>7. Mode parent (Parental Gate)</h2>
-<p>Certaines zones (réglages, ajout ou suppression d'un profil, exportation de données) sont protégées par l'authentification de l'appareil iOS (Face ID, Touch ID ou code de l'appareil). Cette vérification est effectuée par iOS. BrainXP ne reçoit ni le code ni de données biométriques et ne stocke rien à cet effet.</p>
+<p>Certaines zones (réglages, ajout ou suppression d'un profil, exportation de données) sont protégées par l'authentification de l'appareil iOS (Face ID, Touch ID ou code de l'appareil). Cette vérification est effectuée par iOS. BrainXP ne reçoit ni le code ni de données biométriques et ne stocke rien à cet effet. Si aucun code n'est configuré sur l'appareil, BrainXP demande à la place de saisir en chiffres un nombre écrit en toutes lettres.</p>
 
 <h2>8. Multijoueur &amp; classement</h2>
 <p>Le <strong>mode duel</strong> est un jeu sur le même appareil : deux joueur·euse·s partagent un iPad/iPhone et jouent à tour de rôle. Il n'y a <strong>aucune</strong> communication réseau entre appareils.</p>
@@ -159,14 +153,10 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 <p>BrainXP est distribuée via l'Apple App Store. Lors de l'achat, du téléchargement et des mises à jour, des données sont échangées entre toi et Apple (Apple ID, activité App Store, données techniques de l'appareil). Ce traitement a lieu <strong>exclusivement entre toi et Apple</strong>. Nous ne recevons d'Apple que des statistiques App Store agrégées et anonymisées (p. ex. « X téléchargements en Suisse ») qui ne permettent pas de conclure à des utilisateur·trice·s individuel·le·s.</p>
 <p>Politique de confidentialité d'Apple : <a href="https://www.apple.com/legal/privacy/fr-ww/" target="_blank" rel="noopener">apple.com/legal/privacy/fr-ww/</a></p>
 
-<h2>10. Bases légales (LPD / RGPD)</h2>
-<p>Dans la mesure où des données personnelles sont effectivement traitées (cf. section 3 — tout reste local), nous nous appuyons sur :</p>
-<ul>
-<li><strong>L'intérêt légitime</strong> à l'utilisation conforme à sa destination de l'application (LPD art. 31 al. 1 ; RGPD art. 6 par. 1 let. f).</li>
-<li><strong>Le consentement</strong> pour la saisie vocale et le microphone (LPD art. 6 al. 6 ; RGPD art. 6 par. 1 let. a).</li>
-<li><strong>L'exécution du contrat</strong> pour la fonctionnalité de l'application elle-même (LPD art. 31 al. 2 let. a ; RGPD art. 6 par. 1 let. b).</li>
-</ul>
-<p>Comme aucune donnée n'est transmise à nous-mêmes ou à des tiers, une grande partie des obligations typiques LPD/RGPD relatives au transfert de données, au traitement par sous-traitants et aux pays tiers ne s'applique pas.</p>
+<h2>10. Cadre juridique</h2>
+<p>BrainXP traite les données mentionnées à la section 3 exclusivement en local sur ton appareil, afin de fournir les fonctions de l'application. En tant qu'éditeur, nous ne recevons pas ces données et n'y avons pas accès.</p>
+<p>Pour la saisie vocale, BrainXP recueille un <strong>consentement</strong> (art. 6 al. 6 LPD), que tu peux révoquer à tout moment.</p>
+<p>La loi fédérale suisse sur la protection des données (LPD) est déterminante. Dans la mesure où le règlement général de l'UE sur la protection des données (RGPD) s'applique dans un cas particulier, le traitement repose sur la fourniture de l'application (art. 6 par. 1 let. b RGPD) et, pour la saisie vocale, sur le consentement (art. 6 par. 1 let. a RGPD).</p>
 
 <h2>11. Transfert de données à l'étranger</h2>
 <p><strong>Aucun</strong> transfert de données à l'étranger n'a lieu. (La distribution par l'App Store d'Apple n'est pas couverte ici — voir section 9.)</p>
@@ -183,8 +173,8 @@ E-mail : <a href="mailto:michelbeuchat@gmail.com">michelbeuchat@gmail.com</a></p
 </ul>
 
 <h2>13. Enfants et jeunes</h2>
-<p>BrainXP est explicitement conçue pour des enfants à partir de l'âge préscolaire. Nous <strong>ne traitons délibérément aucune donnée personnelle</strong> d'enfants qui quitterait l'appareil. L'application suit ainsi le principe de minimisation des données (LPD art. 6 al. 2 ; RGPD art. 5 par. 1 let. c) ainsi que les Apple Kids Category Guidelines.</p>
-<p>Les parents décident de manière autonome de l'activation de la saisie vocale.</p>
+<p>BrainXP est conçue pour les enfants dès l'âge préscolaire. Il n'y a ni publicité, ni service d'analyse, ni compte, et <strong>aucune donnée personnelle</strong> d'enfant ne quitte l'appareil. Les liens vers l'extérieur et les réglages se trouvent derrière la validation parentale.</p>
+<p>La présente déclaration s'adresse aux parents et aux représentants légaux. Ce sont eux qui décident de la saisie vocale : le consentement ne peut être accordé que derrière la validation parentale.</p>
 
 <h2>14. Tes droits</h2>
 <p>Selon la LPD (art. 25 ss) et le RGPD (art. 15 ss), tu as droit à :</p>
